@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import HangingBag from '../components/HangingBag';
+import PearlCurtain from '../components/PearlCurtain';
 import BeadByBead from '../components/BeadByBead';
 import ProductCard from '../components/ProductCard';
 import products from '../data/products';
@@ -111,7 +112,7 @@ export default function HomePage() {
     <main>
       <Hero bag={bag} setBag={setBag} />
       <Rail />
-      <BeadByBead colour={bag.bead} />
+      <PearlCurtain />
 
       <section className="bridal-home" aria-labelledby="bridal-title">
         <img className="veil" src={portrait} width="1154" height="836" loading="lazy" alt="Portrait beside an embroidered wedding dress, with the Maison Jumanmode bridal couture signature" />
@@ -119,11 +120,12 @@ export default function HomePage() {
           <h2 id="bridal-title">{bridal.name}</h2>
           <p>Sparkling beadwork, sheer long sleeves and a train two metres long. Handcrafted by the maison, and available to buy or to rent.</p>
           <div className="actions">
-            <Link className="btn" to="/bridal">See bridal dresses</Link>
-            <a className="btn btn-line" href={whatsapp('Hello Maison Jumanmode, I would like to book a bridal consultation.')} target="_blank" rel="noreferrer">Book a consultation</a>
+            <a className="btn" href={whatsapp('Hello Maison Jumanmode, I would like to book a bridal consultation.')} target="_blank" rel="noreferrer">Book a consultation</a>
           </div>
         </div>
       </section>
+
+      <BeadByBead colour={bag.bead} />
 
       <section className="wrap promise" aria-labelledby="promise-title">
         <img src={atelier} width="844" height="1262" loading="lazy" alt="Sewing lace on a Singer machine in the atelier, with a Maison Jumanmode tag in front" />

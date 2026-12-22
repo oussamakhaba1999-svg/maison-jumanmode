@@ -1,13 +1,7 @@
-import { bridal } from '../data/bridal';
+import { bridal, dresses } from '../data/bridal';
 import { whatsapp } from '../constants/links';
-import dress1 from '../assets/images/bridal-1.webp';
-import dress2 from '../assets/images/bridal-2.webp';
 
 const ask = (what) => whatsapp(`Hello Maison Jumanmode, I would like to ask about ${what}.`);
-const dresses = [
-  { image: dress1, width: 842, height: 1280, name: 'Bridal design 01', alt: 'Bride in a full skirted white gown with sheer beaded sleeves, holding a bouquet in a garden' },
-  { image: dress2, width: 857, height: 1280, name: 'Bridal design 02', alt: 'Bride in a white satin gown with sheer sleeves and a tiara, turned to the side' },
-];
 
 export default function BridalPage() {
   return (

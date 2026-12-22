@@ -20,6 +20,7 @@ GitHub Pages deploys automatically from `main` using `.github/workflows/pages.ym
 - `src/constants/links.js`: WhatsApp number and social links
 - `src/components/HangingBag.jsx`: the swinging bag
 - `src/components/BeadByBead.jsx`: the bag that builds itself on scroll
+- `src/components/PearlCurtain.jsx`: the pearl curtain that opens on the two bridal dresses
 
 Each photo is used once per page. Animations switch off for visitors who ask their device for reduced motion.
 

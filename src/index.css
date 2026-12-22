@@ -117,6 +117,19 @@ button { cursor: pointer; }
 .making .making-hour { margin-top: 40px; font: 400 clamp(36px, 4.4vw, 60px)/1 var(--display); font-variant-numeric: tabular-nums lining-nums; color: var(--accent); }
 .making canvas { width: 100%; height: 100%; }
 
+/* Pearl curtain that opens on the two dresses */
+.curtain { height: 250vh; background: var(--field); color: var(--ink-on); transition: background-color 0.6s; }
+.curtain-stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; padding: 96px max(var(--edge), calc((100vw - 1520px) / 2 + var(--edge))) 24px; display: grid; grid-template-columns: minmax(280px, 1fr) auto; gap: clamp(32px, 5vw, 88px); align-items: center; }
+.curtain-stage > canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.curtain-text h2 { margin-bottom: 24px; }
+.curtain-text p { max-width: 36ch; }
+.curtain-text .actions { margin-top: 32px; }
+.curtain-dresses { display: flex; gap: clamp(12px, 1.6vw, 24px); height: calc(100svh - 120px); }
+.curtain-dress { display: flex; flex-direction: column; height: 100%; }
+.curtain-photo { flex: 1; min-height: 0; overflow: hidden; width: min(29vw, calc((100svh - 172px) * 0.66)); }
+.curtain-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; transform-origin: 50% 30%; }
+.curtain-dress .text-link { height: 52px; align-self: flex-start; }
+
 /* Bridal on home */
 .bridal-home { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); align-items: center; background: var(--white); }
 .bridal-home > div { padding: 64px var(--edge) 64px clamp(32px, 5vw, 80px); }
@@ -227,6 +240,16 @@ button { cursor: pointer; }
   .picker button { gap: 8px; font-size: 15px; }
   .picker .bead { width: 24px; height: 24px; }
   .rail .product-photo img { height: 340px; }
+  .curtain { height: 220vh; }
+  .curtain-stage { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); gap: 20px; padding: 88px var(--edge) 12px; }
+  .curtain-text h2 { margin-bottom: 12px; }
+  .curtain-text p { max-width: none; }
+  .curtain-text .actions { margin-top: 16px; }
+  .curtain-dresses { height: 100%; min-height: 0; }
+  .curtain-dress { flex: 1; min-width: 0; }
+  .curtain-photo { width: 100%; }
+  .curtain-photo img { object-position: 60% 40%; }
+  .curtain-dress .text-link { font-size: 15px; }
   .making { height: 260vh; }
   .making-stage { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); padding-top: 88px; }
   .making-text { padding-inline: var(--edge); }
@@ -243,6 +266,7 @@ button { cursor: pointer; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition-duration: 0.01ms !important; }
-  .making { height: auto; }
-  .making-stage { position: relative; }
+  .making, .curtain { height: auto; }
+  .making-stage, .curtain-stage { position: relative; }
+  .curtain-stage > canvas { display: none; }
 }
