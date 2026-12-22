@@ -4,6 +4,8 @@ import { HashRouter } from 'react-router-dom';
 import App from './App';
 import { CartProvider } from './context/CartContext';
 import ErrorBoundary from './components/ErrorBoundary';
+import '@fontsource/rufina/latin-400.css';
+import '@fontsource-variable/hanken-grotesk';
 import './index.css';
 
 ReactDOM.createRoot(document.getElementById('root')).render(

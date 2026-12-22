@@ -1,4 +1,5 @@
 import { createContext, useContext, useMemo, useReducer, useEffect } from 'react';
+import products from '../data/products';
 
 // ─── Constants ──────────────────────────────────────────────────────────────
 const STORAGE_KEY = 'jumanmode_cart';
@@ -22,7 +23,7 @@ function cartReducer(state, action) {
       const existing = state.items.find((item) => item.id === product.id);
       const items = existing
         ? state.items.map((item) =>
-            item.id === product.id ? { ...item, quantity: item.quantity + quantity } : item
+            item.id === product.id ? { ...item, quantity: Math.min(item.stock, item.quantity + quantity) } : item
           )
         : [...state.items, { ...product, quantity }];
       return { ...state, items };
@@ -34,7 +35,7 @@ function cartReducer(state, action) {
       return {
         ...state,
         items: state.items.map((item) =>
-          item.id === action.payload ? { ...item, quantity: item.quantity + 1 } : item
+          item.id === action.payload ? { ...item, quantity: Math.min(item.stock, item.quantity + 1) } : item
         ),
       };
     case ACTIONS.DECREASE:
@@ -70,7 +71,11 @@ function cartReducer(state, action) {
 function getInitialState() {
   try {
     const stored = localStorage.getItem(STORAGE_KEY);
-    const items = stored ? JSON.parse(stored) : [];
+    // Refresh saved items from the catalogue so photos and prices are never out of date.
+    const items = (stored ? JSON.parse(stored) : []).flatMap(({ id, quantity }) => {
+      const product = products.find((p) => p.id === id);
+      return product ? [{ ...product, quantity: Math.min(Math.max(1, quantity || 1), product.stock) }] : [];
+    });
     return { items, isOpen: false };
   } catch {
     return { items: [], isOpen: false };

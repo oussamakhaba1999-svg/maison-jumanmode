@@ -1,99 +1,43 @@
 import { useMemo, useState } from 'react';
 import products from '../data/products';
+import { galleryBags, heroBags } from '../data/atelier';
+import { whatsapp } from '../constants/links';
 import ProductCard from '../components/ProductCard';
-import FilterBar from '../components/FilterBar';
-import SectionTitle from '../components/SectionTitle';
-import PageTransition from '../components/PageTransition';
-import QuickViewModal from '../components/QuickViewModal';
-import { useCart } from '../context/CartContext';
 
-const PRICE_FILTER_MAP = {
-  'all': () => true,
-  'under-400': (p) => p.price < 400,
-  '400-500': (p) => p.price >= 400 && p.price <= 500,
-  'over-500': (p) => p.price > 500,
+const SORTS = {
+  maison: { label: 'Our order', fn: () => 0 },
+  low: { label: 'Price, low to high', fn: (a, b) => a.price - b.price },
+  high: { label: 'Price, high to low', fn: (a, b) => b.price - a.price },
 };
 
-const POPULARITY_FILTER_MAP = {
-  'all': () => true,
-  'popular': (p) => p.popularity >= 88,
-  'top-rated': (p) => p.popularity >= 94,
-};
-
-function ShopPage() {
-  const [priceRange, setPriceRange] = useState('all');
-  const [popularity, setPopularity] = useState('all');
-  const [quickViewProduct, setQuickViewProduct] = useState(null);
-  const { addToCart, setIsOpen } = useCart();
-
-  const filteredProducts = useMemo(() => {
-    const priceFilter = PRICE_FILTER_MAP[priceRange] ?? PRICE_FILTER_MAP.all;
-    const popularityFilter = POPULARITY_FILTER_MAP[popularity] ?? POPULARITY_FILTER_MAP.all;
-    return products.filter((p) => priceFilter(p) && popularityFilter(p));
-  }, [priceRange, popularity]);
-
-  const handleQuickAdd = (product) => {
-    addToCart(product, 1);
-    setIsOpen(true);
-    setQuickViewProduct(null);
-  };
-
+export default function ShopPage() {
+  const [sort, setSort] = useState('maison');
+  const list = useMemo(() => [...products].sort(SORTS[sort].fn), [sort]);
   return (
-    <PageTransition>
-      <main className="section-width section-padding py-16 md:py-20">
-        <SectionTitle
-          eyebrow="Collection"
-          title="Handmade Bags"
-          description="Minimal, handcrafted, and intentionally produced in limited quantities."
-          align="left"
-        />
+    <main className="page">
+      <div className="wrap split-head">
+        <h1>Handmade bags</h1>
+        <label className="sort">Sort by
+          <select value={sort} onChange={(e) => setSort(e.target.value)}>
+            {Object.entries(SORTS).map(([k, s]) => <option key={k} value={k}>{s.label}</option>)}
+          </select>
+        </label>
+      </div>
+      <div className="wrap shelf shelf-3">{list.map((p) => <ProductCard key={p.id} product={p} />)}</div>
 
-        <FilterBar
-          category="All"
-          setCategory={() => {}}
-          categories={['All']}
-          priceRange={priceRange}
-          setPriceRange={setPriceRange}
-          popularity={popularity}
-          setPopularity={setPopularity}
-          hideCategory
-        />
-
-        {filteredProducts.length === 0 ? (
-          <div className="card-base p-14 text-center">
-            <p className="text-cocoa/60">No products match your current filters.</p>
-            <button
-              onClick={() => { setPriceRange('all'); setPopularity('all'); }}
-              className="btn-outline mt-5"
-            >
-              Clear Filters
-            </button>
-          </div>
-        ) : (
-          <>
-            <p className="mb-7 text-xs text-cocoa/45">
-              {filteredProducts.length} {filteredProducts.length === 1 ? 'piece' : 'pieces'} found
-            </p>
-            <section className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3" aria-label="Product grid">
-              {filteredProducts.map((product) => (
-                <ProductCard
-                  key={product.id}
-                  product={product}
-                  onQuickView={() => setQuickViewProduct(product)}
-                />
-              ))}
-            </section>
-          </>
-        )}
-      </main>
-
-      <QuickViewModal
-        product={quickViewProduct}
-        onClose={() => setQuickViewProduct(null)}
-        onAddToCart={handleQuickAdd}
-      />
-    </PageTransition>
+      <section className="wrap ask" aria-labelledby="ask-title">
+        <h2 id="ask-title">Other bags by the atelier</h2>
+        <p>These have no online price. Message us and we will tell you what is available.</p>
+        <div className="shelf shelf-4">
+          {[...heroBags, ...galleryBags].map((b) => (
+            <article key={b.id} className="product">
+              <img src={b.image} alt={b.alt} width={b.width} height={b.height} loading="lazy" />
+              <div className="product-info"><h3>{b.name}</h3></div>
+              <a className="text-link" href={whatsapp(`Hello Maison Jumanmode, is the ${b.name} beaded bag available?`)} target="_blank" rel="noreferrer">Ask about this bag</a>
+            </article>
+          ))}
+        </div>
+      </section>
+    </main>
   );
 }
-
-export default ShopPage;

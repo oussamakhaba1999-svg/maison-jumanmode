@@ -1,29 +1,28 @@
-# MAISON JUMANMODE
+# Maison Jumanmode
 
-Fashion website built with React, Vite, Tailwind CSS, and Framer Motion.
-
-## Development
-
-Install Node.js 22, run npm ci, then npm run dev. Build with npm run build.
-
-## Hosting
-
-GitHub Pages deploys automatically from main using .github/workflows/pages.yml. The site uses relative asset paths and hash navigation so page links and refreshes work on GitHub Pages, including a future custom domain.
+Website for handmade beaded bags and bridal couture. Built with React and Vite, with plain CSS in `src/index.css`.
 
 Website: https://oussamakhaba1999-svg.github.io/maison-jumanmode/
 
-## Custom domain later
+## Development
 
-Add the purchased domain under Settings > Pages > Custom domain, configure the DNS records recommended by GitHub, and enable HTTPS after the certificate is ready. No domain is currently configured.
+Install Node.js 22, run `npm ci`, then `npm run dev`. Build with `npm run build`.
 
-## Current limitations
+## Hosting
 
-The contact form simulates submission and does not send messages. The checkout is a front-end demonstration; it does not process payments or place orders. Connect real services before using these features with customers. Social links and contact number are from the supplied website; verify ownership before customer use.
+GitHub Pages deploys automatically from `main` using `.github/workflows/pages.yml`. Links use hash navigation, so refreshes work on GitHub Pages and on a future custom domain.
 
-## Assets
+## Where things are
 
-The homepage uses the supplied Singer sewing-machine portrait. Product images and remaining website code were imported from the provided Jumande.zip.
+- `src/data/products.js`: bags with a price (name, price, stock, photo)
+- `src/data/atelier.js`: bags without a price, and the four colour themes of the home page
+- `src/data/bridal.js`: bridal text
+- `src/constants/links.js`: WhatsApp number and social links
+- `src/components/HangingBag.jsx`: the swinging bag
+- `src/components/BeadByBead.jsx`: the bag that builds itself on scroll
 
-## Collections
+Each photo is used once per page. Animations switch off for visitors who ask their device for reduced motion.
 
-Handmade Bags is at /#/shop and Bridal Dresses at /#/bridal. The bridal collection includes the Celestine Royal Gown, purchase/rental WhatsApp enquiries, and the supplied fitting-service copy. Original gown photographs were not included in the uploaded files; the atelier portrait is used with an accurate caption until original dress images are supplied.
+## Orders
+
+The order and contact forms open WhatsApp with the message already written. No payment is taken on the site.
